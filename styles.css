@@ -1,0 +1,244 @@
+/* Reset and Base Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+}
+
+html {
+    /* Prevent iOS text size adjust after orientation change */
+    -webkit-text-size-adjust: 100%;
+    -ms-text-size-adjust: 100%;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+        'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+        sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+    min-height: 100vh;
+    padding: 10px;
+    color: #333;
+}
+
+/* Container */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    background: white;
+    border-radius: 20px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+}
+
+/* Main Content */
+main {
+    padding: 20px 15px 30px;
+}
+
+.image-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.itinerary-image {
+    max-width: 100%;
+    width: 100%;
+    height: auto;
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    /* Prevent image flickering on iOS */
+    -webkit-backface-visibility: hidden;
+    backface-visibility: hidden;
+}
+
+/* Only enable hover effects on devices that support hover */
+@media (hover: hover) and (pointer: fine) {
+    .itinerary-image:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
+    }
+}
+
+/* Download Section */
+.download-section {
+    text-align: center;
+    margin-top: 20px;
+    margin-bottom: 10px;
+}
+
+.download-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 16px 32px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    text-decoration: none;
+    border-radius: 50px;
+    font-weight: 600;
+    font-size: 1.05rem;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+    /* Better touch targets for mobile */
+    min-height: 48px;
+    min-width: 200px;
+    /* Prevent text selection on tap */
+    user-select: none;
+    -webkit-user-select: none;
+    /* Smooth touch interaction */
+    touch-action: manipulation;
+}
+
+/* Only enable hover effects on devices that support hover */
+@media (hover: hover) and (pointer: fine) {
+    .download-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 20px rgba(102, 126, 234, 0.6);
+    }
+}
+
+.download-btn:active {
+    transform: scale(0.98);
+    box-shadow: 0 2px 10px rgba(102, 126, 234, 0.5);
+}
+
+/* Footer */
+footer {
+    background: #f8f9fa;
+    padding: 15px 20px;
+    text-align: center;
+    color: #666;
+    font-size: 0.85rem;
+    border-top: 1px solid #e9ecef;
+    line-height: 1.5;
+}
+
+/* Mobile-First Responsive Design */
+
+/* Small mobile devices */
+@media (max-width: 480px) {
+    body {
+        padding: 5px;
+    }
+
+    .container {
+        border-radius: 15px;
+    }
+
+    main {
+        padding: 15px 10px 20px;
+    }
+
+    .image-container {
+        margin-bottom: 20px;
+    }
+
+    .itinerary-image {
+        border-radius: 10px;
+    }
+
+    .download-btn {
+        padding: 14px 28px;
+        font-size: 1rem;
+        min-width: 180px;
+    }
+
+    footer {
+        padding: 12px 15px;
+        font-size: 0.8rem;
+    }
+}
+
+/* Medium mobile to small tablets */
+@media (min-width: 481px) and (max-width: 768px) {
+    body {
+        padding: 8px;
+    }
+
+    main {
+        padding: 20px 15px 25px;
+    }
+
+    .download-btn {
+        padding: 15px 30px;
+        font-size: 1.02rem;
+    }
+}
+
+/* Tablets and larger screens */
+@media (min-width: 769px) {
+    body {
+        padding: 20px;
+    }
+
+    main {
+        padding: 40px 30px 35px;
+    }
+
+    .container {
+        max-width: 900px;
+    }
+
+    .image-container {
+        margin-bottom: 30px;
+    }
+}
+
+/* Large desktop screens */
+@media (min-width: 1200px) {
+    .container {
+        max-width: 1000px;
+    }
+
+    main {
+        padding: 50px 40px 40px;
+    }
+}
+
+/* Landscape orientation on mobile */
+@media (max-height: 600px) and (orientation: landscape) {
+    main {
+        padding: 15px 20px 20px;
+    }
+
+    .image-container {
+        margin-bottom: 15px;
+    }
+
+    footer {
+        padding: 10px 15px;
+        font-size: 0.8rem;
+    }
+}
+
+/* Print Styles */
+@media print {
+    body {
+        background: white;
+        padding: 0;
+    }
+
+    .container {
+        box-shadow: none;
+        border-radius: 0;
+    }
+
+    footer,
+    .download-section {
+        display: none;
+    }
+
+    .itinerary-image {
+        max-width: 100%;
+        box-shadow: none;
+    }
+}
+
